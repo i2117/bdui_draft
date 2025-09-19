@@ -1,0 +1,178 @@
+syntax = "proto3";
+
+package ui;
+
+service BduiService {
+  rpc PerformAction (Action) returns (Widget) {}
+}
+
+message Action {
+  string actionId = 1;
+  string payload = 2;
+}
+
+// Базовое сообщение, которое будет содержать любой виджет
+message Widget {
+  oneof widget {
+    LeafWidget leaf = 1;
+    SingleChildWidget single_child = 2;
+    MultiChildWidget multi_child = 3;
+  }
+
+  // Общие свойства для ВСЕХ виджетов (опционально)
+  string id = 10; // Для идентификации в логах или тестах
+  EdgeInsets padding = 11;
+  EdgeInsets margin = 12;
+  // background_color, etc.
+}
+
+// --- Ключевые подтипы (как вы и requested) ---
+
+// Лист (не имеет детей)
+message LeafWidget {
+  oneof leaf_child {
+    Text text = 1;
+    Image image = 2;
+    Button button = 3;
+    Icon icon = 4;
+    // ... другие листовые виджеты
+  }
+}
+
+// Имеет одного ребенка
+message SingleChildWidget {
+  oneof single_child {
+    Container container = 1;
+    Center center = 2;
+    Padding padding = 3;
+    // ... другие SingleChild виджеты
+  }
+  Widget child = 4; // Единственный потомок
+}
+
+// Имеет много детей
+message MultiChildWidget {
+  oneof multi_child {
+    Column column = 1;
+    Row row = 2;
+    Stack stack = 3;
+    // ... другие MultiChild виджеты
+  }
+  repeated Widget children = 4; // Список потомков
+}
+
+// --- Конкретные реализации Leaf виджетов ---
+
+message Text {
+  string data = 1;
+  double fontSize = 2;
+  string color = 3; // Например, "#FF0000" или "red"
+  // font_weight, text_align, etc.
+}
+
+message Image {
+  string url = 1; // Ссылка на изображение
+  double width = 2;
+  double height = 3;
+  BoxFit fit = 4;
+}
+
+message Button {
+  Widget child = 1; // Текст или Icon внутри кнопки
+  Action onPressed = 2; // Название экшена или роута
+}
+
+message Icon {
+  string code_point = 1; // или int codePoint для иконочных шрифтов
+  double size = 2;
+  string color = 3;
+}
+
+// --- Конкретные реализации SingleChild виджетов ---
+
+message Container {
+  double width = 1;
+  double height = 2;
+  string color = 3;
+  Border border = 4;
+  // ... другие свойства Container
+}
+
+message Center {
+  // Может не иметь собственных свойств, кроме child
+}
+
+message Padding {
+  EdgeInsets insets = 1;
+  // child будет в родительском SingleChildWidget
+}
+
+// --- Конкретные реализации MultiChild виджетов ---
+
+message Column {
+  MainAxisAlignment main_axis_alignment = 1;
+  CrossAxisAlignment cross_axis_alignment = 2;
+  // children будут в родительском MultiChildWidget
+}
+
+message Row {
+  MainAxisAlignment main_axis_alignment = 1;
+  CrossAxisAlignment cross_axis_alignment = 2;
+}
+
+message Stack {
+  StackAlignment alignment = 1;
+}
+
+// --- Вспомогательные сообщения (Enums и т.д.) ---
+
+message EdgeInsets {
+  double left = 1;
+  double top = 2;
+  double right = 3;
+  double bottom = 4;
+}
+
+message Border {
+  string color = 1;
+  double width = 2;
+  BorderStyle style = 3;
+}
+
+enum BorderStyle {
+  BORDER_STYLE_NONE = 0;
+  BORDER_STYLE_SOLID = 1;
+}
+
+enum MainAxisAlignment {
+  MAIN_AXIS_ALIGNMENT_START = 0;
+  MAIN_AXIS_ALIGNMENT_END = 1;
+  MAIN_AXIS_ALIGNMENT_CENTER = 2;
+  MAIN_AXIS_ALIGNMENT_SPACE_BETWEEN = 3;
+  MAIN_AXIS_ALIGNMENT_SPACE_AROUND = 4;
+  MAIN_AXIS_ALIGNMENT_SPACE_EVENLY = 5;
+}
+
+enum CrossAxisAlignment {
+  CROSS_AXIS_ALIGNMENT_START = 0;
+  CROSS_AXIS_ALIGNMENT_END = 1;
+  CROSS_AXIS_ALIGNMENT_CENTER = 2;
+  CROSS_AXIS_ALIGNMENT_STRETCH = 3;
+  CROSS_AXIS_ALIGNMENT_BASELINE = 4;
+}
+
+enum BoxFit {
+  BOX_FIT_FILL = 0;
+  BOX_FIT_CONTAIN = 1;
+  BOX_FIT_COVER = 2;
+  BOX_FIT_FIT_WIDTH = 3;
+  BOX_FIT_FIT_HEIGHT = 4;
+  BOX_FIT_NONE = 5;
+  BOX_FIT_SCALE_DOWN = 6;
+}
+
+enum StackAlignment {
+  STACK_ALIGNMENT_TOP_LEFT = 0;
+  STACK_ALIGNMENT_TOP_CENTER = 1;
+  // ... и т.д.
+}
