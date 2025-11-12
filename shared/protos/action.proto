@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package ui;
+
+import "value.proto";
+
+message Action {
+  oneof action {
+    RemoteAction remote = 1;
+    SetVarAction set_var = 2;
+  }
+}
+
+message RemoteAction {
+  string action_id = 1;
+  string payload = 2;
+}
+
+message SetVarAction {
+  string target_var_id = 1;
+  Value value = 2;
+}
+

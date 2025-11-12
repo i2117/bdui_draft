@@ -1,6 +1,6 @@
 // This is a generated file - do not edit.
 //
-// Generated from protos/ui.proto.
+// Generated from ui.proto.
 
 // @dart = 3.3
 
@@ -16,7 +16,8 @@ import 'dart:core' as $core;
 import 'package:grpc/service_api.dart' as $grpc;
 import 'package:protobuf/protobuf.dart' as $pb;
 
-import 'ui.pb.dart' as $0;
+import 'action.pb.dart' as $0;
+import 'ui.pb.dart' as $1;
 
 export 'ui.pb.dart';
 
@@ -32,8 +33,8 @@ class BduiServiceClient extends $grpc.Client {
 
   BduiServiceClient(super.channel, {super.options, super.interceptors});
 
-  $grpc.ResponseFuture<$0.Widget> performAction(
-    $0.Action request, {
+  $grpc.ResponseFuture<$1.Widget> performAction(
+    $0.RemoteAction request, {
     $grpc.CallOptions? options,
   }) {
     return $createUnaryCall(_$performAction, request, options: options);
@@ -41,10 +42,10 @@ class BduiServiceClient extends $grpc.Client {
 
   // method descriptors
 
-  static final _$performAction = $grpc.ClientMethod<$0.Action, $0.Widget>(
+  static final _$performAction = $grpc.ClientMethod<$0.RemoteAction, $1.Widget>(
       '/ui.BduiService/PerformAction',
-      ($0.Action value) => value.writeToBuffer(),
-      $0.Widget.fromBuffer);
+      ($0.RemoteAction value) => value.writeToBuffer(),
+      $1.Widget.fromBuffer);
 }
 
 @$pb.GrpcServiceName('ui.BduiService')
@@ -52,20 +53,20 @@ abstract class BduiServiceBase extends $grpc.Service {
   $core.String get $name => 'ui.BduiService';
 
   BduiServiceBase() {
-    $addMethod($grpc.ServiceMethod<$0.Action, $0.Widget>(
+    $addMethod($grpc.ServiceMethod<$0.RemoteAction, $1.Widget>(
         'PerformAction',
         performAction_Pre,
         false,
         false,
-        ($core.List<$core.int> value) => $0.Action.fromBuffer(value),
-        ($0.Widget value) => value.writeToBuffer()));
+        ($core.List<$core.int> value) => $0.RemoteAction.fromBuffer(value),
+        ($1.Widget value) => value.writeToBuffer()));
   }
 
-  $async.Future<$0.Widget> performAction_Pre(
-      $grpc.ServiceCall $call, $async.Future<$0.Action> $request) async {
+  $async.Future<$1.Widget> performAction_Pre(
+      $grpc.ServiceCall $call, $async.Future<$0.RemoteAction> $request) async {
     return performAction($call, await $request);
   }
 
-  $async.Future<$0.Widget> performAction(
-      $grpc.ServiceCall call, $0.Action request);
+  $async.Future<$1.Widget> performAction(
+      $grpc.ServiceCall call, $0.RemoteAction request);
 }

@@ -1,6 +1,6 @@
 // This is a generated file - do not edit.
 //
-// Generated from protos/ui.proto.
+// Generated from ui.proto.
 
 // @dart = 3.3
 

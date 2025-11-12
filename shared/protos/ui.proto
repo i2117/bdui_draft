@@ -2,13 +2,11 @@ syntax = "proto3";
 
 package ui;
 
-service BduiService {
-  rpc PerformAction (Action) returns (Widget) {}
-}
+import "value.proto";
+import "action.proto";
 
-message Action {
-  string actionId = 1;
-  string payload = 2;
+service BduiService {
+  rpc PerformAction (RemoteAction) returns (Widget) {}
 }
 
 // Базовое сообщение, которое будет содержать любой виджет
@@ -23,6 +21,7 @@ message Widget {
   string id = 10; // Для идентификации в логах или тестах
   EdgeInsets padding = 11;
   EdgeInsets margin = 12;
+  repeated Value values = 13;
   // background_color, etc.
 }
 
@@ -45,9 +44,10 @@ message SingleChildWidget {
     Container container = 1;
     Center center = 2;
     Padding padding = 3;
+    StatefulContainer stateful_container = 4;
     // ... другие SingleChild виджеты
   }
-  Widget child = 4; // Единственный потомок
+  Widget child = 5; // Единственный потомок
 }
 
 // Имеет много детей
@@ -79,7 +79,7 @@ message Image {
 
 message Button {
   Widget child = 1; // Текст или Icon внутри кнопки
-  Action onPressed = 2; // Название экшена или роута
+  repeated Action actions = 2; // Действия, привязанные к кнопке
 }
 
 message Icon {
@@ -104,6 +104,11 @@ message Center {
 
 message Padding {
   EdgeInsets insets = 1;
+  // child будет в родительском SingleChildWidget
+}
+
+message StatefulContainer {
+  repeated Value values = 1; // Список значений состояния
   // child будет в родительском SingleChildWidget
 }
 

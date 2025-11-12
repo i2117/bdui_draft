@@ -11,7 +11,7 @@ class BduiScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<BduiCubit>(
-      create: (context) => BduiCubit(BduiState(widget: null, isLoading: true)),
+      create: (context) => BduiCubit(BduiState(widget: null, isLoading: true, vars: {})),
       child: BlocBuilder<BduiCubit, BduiState>(
         builder: (context, state) {
           final widget = state.widget;

@@ -1,6 +1,6 @@
 // This is a generated file - do not edit.
 //
-// Generated from protos/ui.proto.
+// Generated from ui.proto.
 
 // @dart = 3.3
 
@@ -14,77 +14,13 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+import 'action.pb.dart' as $0;
 import 'ui.pbenum.dart';
+import 'value.pb.dart' as $2;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 export 'ui.pbenum.dart';
-
-class Action extends $pb.GeneratedMessage {
-  factory Action({
-    $core.String? actionId,
-    $core.String? payload,
-  }) {
-    final result = create();
-    if (actionId != null) result.actionId = actionId;
-    if (payload != null) result.payload = payload;
-    return result;
-  }
-
-  Action._();
-
-  factory Action.fromBuffer($core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory Action.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'Action',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'ui'),
-      createEmptyInstance: create)
-    ..aOS(1, _omitFieldNames ? '' : 'actionId', protoName: 'actionId')
-    ..aOS(2, _omitFieldNames ? '' : 'payload')
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  Action clone() => Action()..mergeFromMessage(this);
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  Action copyWith(void Function(Action) updates) =>
-      super.copyWith((message) => updates(message as Action)) as Action;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static Action create() => Action._();
-  @$core.override
-  Action createEmptyInstance() => create();
-  static $pb.PbList<Action> createRepeated() => $pb.PbList<Action>();
-  @$core.pragma('dart2js:noInline')
-  static Action getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Action>(create);
-  static Action? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $core.String get actionId => $_getSZ(0);
-  @$pb.TagNumber(1)
-  set actionId($core.String value) => $_setString(0, value);
-  @$pb.TagNumber(1)
-  $core.bool hasActionId() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearActionId() => $_clearField(1);
-
-  @$pb.TagNumber(2)
-  $core.String get payload => $_getSZ(1);
-  @$pb.TagNumber(2)
-  set payload($core.String value) => $_setString(1, value);
-  @$pb.TagNumber(2)
-  $core.bool hasPayload() => $_has(1);
-  @$pb.TagNumber(2)
-  void clearPayload() => $_clearField(2);
-}
 
 enum Widget_Widget { leaf, singleChild, multiChild, notSet }
 
@@ -97,6 +33,7 @@ class Widget extends $pb.GeneratedMessage {
     $core.String? id,
     EdgeInsets? padding,
     EdgeInsets? margin,
+    $core.Iterable<$2.Value>? values,
   }) {
     final result = create();
     if (leaf != null) result.leaf = leaf;
@@ -105,6 +42,7 @@ class Widget extends $pb.GeneratedMessage {
     if (id != null) result.id = id;
     if (padding != null) result.padding = padding;
     if (margin != null) result.margin = margin;
+    if (values != null) result.values.addAll(values);
     return result;
   }
 
@@ -139,6 +77,8 @@ class Widget extends $pb.GeneratedMessage {
         subBuilder: EdgeInsets.create)
     ..aOM<EdgeInsets>(12, _omitFieldNames ? '' : 'margin',
         subBuilder: EdgeInsets.create)
+    ..pc<$2.Value>(13, _omitFieldNames ? '' : 'values', $pb.PbFieldType.PM,
+        subBuilder: $2.Value.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -227,6 +167,9 @@ class Widget extends $pb.GeneratedMessage {
   void clearMargin() => $_clearField(12);
   @$pb.TagNumber(12)
   EdgeInsets ensureMargin() => $_ensure(5);
+
+  @$pb.TagNumber(13)
+  $pb.PbList<$2.Value> get values => $_getList(6);
 }
 
 enum LeafWidget_LeafChild { text, image, button, icon, notSet }
@@ -343,7 +286,13 @@ class LeafWidget extends $pb.GeneratedMessage {
   Icon ensureIcon() => $_ensure(3);
 }
 
-enum SingleChildWidget_SingleChild { container, center, padding, notSet }
+enum SingleChildWidget_SingleChild {
+  container,
+  center,
+  padding,
+  statefulContainer,
+  notSet
+}
 
 /// Имеет одного ребенка
 class SingleChildWidget extends $pb.GeneratedMessage {
@@ -351,12 +300,14 @@ class SingleChildWidget extends $pb.GeneratedMessage {
     Container? container,
     Center? center,
     Padding? padding,
+    StatefulContainer? statefulContainer,
     Widget? child,
   }) {
     final result = create();
     if (container != null) result.container = container;
     if (center != null) result.center = center;
     if (padding != null) result.padding = padding;
+    if (statefulContainer != null) result.statefulContainer = statefulContainer;
     if (child != null) result.child = child;
     return result;
   }
@@ -375,19 +326,22 @@ class SingleChildWidget extends $pb.GeneratedMessage {
     1: SingleChildWidget_SingleChild.container,
     2: SingleChildWidget_SingleChild.center,
     3: SingleChildWidget_SingleChild.padding,
+    4: SingleChildWidget_SingleChild.statefulContainer,
     0: SingleChildWidget_SingleChild.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SingleChildWidget',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'ui'),
       createEmptyInstance: create)
-    ..oo(0, [1, 2, 3])
+    ..oo(0, [1, 2, 3, 4])
     ..aOM<Container>(1, _omitFieldNames ? '' : 'container',
         subBuilder: Container.create)
     ..aOM<Center>(2, _omitFieldNames ? '' : 'center', subBuilder: Center.create)
     ..aOM<Padding>(3, _omitFieldNames ? '' : 'padding',
         subBuilder: Padding.create)
-    ..aOM<Widget>(4, _omitFieldNames ? '' : 'child', subBuilder: Widget.create)
+    ..aOM<StatefulContainer>(4, _omitFieldNames ? '' : 'statefulContainer',
+        subBuilder: StatefulContainer.create)
+    ..aOM<Widget>(5, _omitFieldNames ? '' : 'child', subBuilder: Widget.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -449,15 +403,26 @@ class SingleChildWidget extends $pb.GeneratedMessage {
   Padding ensurePadding() => $_ensure(2);
 
   @$pb.TagNumber(4)
-  Widget get child => $_getN(3);
+  StatefulContainer get statefulContainer => $_getN(3);
   @$pb.TagNumber(4)
-  set child(Widget value) => $_setField(4, value);
+  set statefulContainer(StatefulContainer value) => $_setField(4, value);
   @$pb.TagNumber(4)
-  $core.bool hasChild() => $_has(3);
+  $core.bool hasStatefulContainer() => $_has(3);
   @$pb.TagNumber(4)
-  void clearChild() => $_clearField(4);
+  void clearStatefulContainer() => $_clearField(4);
   @$pb.TagNumber(4)
-  Widget ensureChild() => $_ensure(3);
+  StatefulContainer ensureStatefulContainer() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  Widget get child => $_getN(4);
+  @$pb.TagNumber(5)
+  set child(Widget value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasChild() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearChild() => $_clearField(5);
+  @$pb.TagNumber(5)
+  Widget ensureChild() => $_ensure(4);
 }
 
 enum MultiChildWidget_MultiChild { column, row, stack, notSet }
@@ -743,11 +708,11 @@ class Image extends $pb.GeneratedMessage {
 class Button extends $pb.GeneratedMessage {
   factory Button({
     Widget? child,
-    Action? onPressed,
+    $core.Iterable<$0.Action>? actions,
   }) {
     final result = create();
     if (child != null) result.child = child;
-    if (onPressed != null) result.onPressed = onPressed;
+    if (actions != null) result.actions.addAll(actions);
     return result;
   }
 
@@ -765,8 +730,8 @@ class Button extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'ui'),
       createEmptyInstance: create)
     ..aOM<Widget>(1, _omitFieldNames ? '' : 'child', subBuilder: Widget.create)
-    ..aOM<Action>(2, _omitFieldNames ? '' : 'onPressed',
-        protoName: 'onPressed', subBuilder: Action.create)
+    ..pc<$0.Action>(2, _omitFieldNames ? '' : 'actions', $pb.PbFieldType.PM,
+        subBuilder: $0.Action.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -800,15 +765,7 @@ class Button extends $pb.GeneratedMessage {
   Widget ensureChild() => $_ensure(0);
 
   @$pb.TagNumber(2)
-  Action get onPressed => $_getN(1);
-  @$pb.TagNumber(2)
-  set onPressed(Action value) => $_setField(2, value);
-  @$pb.TagNumber(2)
-  $core.bool hasOnPressed() => $_has(1);
-  @$pb.TagNumber(2)
-  void clearOnPressed() => $_clearField(2);
-  @$pb.TagNumber(2)
-  Action ensureOnPressed() => $_ensure(1);
+  $pb.PbList<$0.Action> get actions => $_getList(1);
 }
 
 class Icon extends $pb.GeneratedMessage {
@@ -1074,6 +1031,57 @@ class Padding extends $pb.GeneratedMessage {
   void clearInsets() => $_clearField(1);
   @$pb.TagNumber(1)
   EdgeInsets ensureInsets() => $_ensure(0);
+}
+
+class StatefulContainer extends $pb.GeneratedMessage {
+  factory StatefulContainer({
+    $core.Iterable<$2.Value>? values,
+  }) {
+    final result = create();
+    if (values != null) result.values.addAll(values);
+    return result;
+  }
+
+  StatefulContainer._();
+
+  factory StatefulContainer.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory StatefulContainer.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'StatefulContainer',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'ui'),
+      createEmptyInstance: create)
+    ..pc<$2.Value>(1, _omitFieldNames ? '' : 'values', $pb.PbFieldType.PM,
+        subBuilder: $2.Value.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StatefulContainer clone() => StatefulContainer()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StatefulContainer copyWith(void Function(StatefulContainer) updates) =>
+      super.copyWith((message) => updates(message as StatefulContainer))
+          as StatefulContainer;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static StatefulContainer create() => StatefulContainer._();
+  @$core.override
+  StatefulContainer createEmptyInstance() => create();
+  static $pb.PbList<StatefulContainer> createRepeated() =>
+      $pb.PbList<StatefulContainer>();
+  @$core.pragma('dart2js:noInline')
+  static StatefulContainer getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<StatefulContainer>(create);
+  static StatefulContainer? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<$2.Value> get values => $_getList(0);
 }
 
 class Column extends $pb.GeneratedMessage {

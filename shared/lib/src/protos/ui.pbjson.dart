@@ -1,6 +1,6 @@
 // This is a generated file - do not edit.
 //
-// Generated from protos/ui.proto.
+// Generated from ui.proto.
 
 // @dart = 3.3
 
@@ -102,20 +102,6 @@ final $typed_data.Uint8List stackAlignmentDescriptor = $convert.base64Decode(
     'Cg5TdGFja0FsaWdubWVudBIcChhTVEFDS19BTElHTk1FTlRfVE9QX0xFRlQQABIeChpTVEFDS1'
     '9BTElHTk1FTlRfVE9QX0NFTlRFUhAB');
 
-@$core.Deprecated('Use actionDescriptor instead')
-const Action$json = {
-  '1': 'Action',
-  '2': [
-    {'1': 'actionId', '3': 1, '4': 1, '5': 9, '10': 'actionId'},
-    {'1': 'payload', '3': 2, '4': 1, '5': 9, '10': 'payload'},
-  ],
-};
-
-/// Descriptor for `Action`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List actionDescriptor = $convert.base64Decode(
-    'CgZBY3Rpb24SGgoIYWN0aW9uSWQYASABKAlSCGFjdGlvbklkEhgKB3BheWxvYWQYAiABKAlSB3'
-    'BheWxvYWQ=');
-
 @$core.Deprecated('Use widgetDescriptor instead')
 const Widget$json = {
   '1': 'Widget',
@@ -164,6 +150,7 @@ const Widget$json = {
       '6': '.ui.EdgeInsets',
       '10': 'margin'
     },
+    {'1': 'values', '3': 13, '4': 3, '5': 11, '6': '.ui.Value', '10': 'values'},
   ],
   '8': [
     {'1': 'widget'},
@@ -176,7 +163,8 @@ final $typed_data.Uint8List widgetDescriptor = $convert.base64Decode(
     'VfY2hpbGQYAiABKAsyFS51aS5TaW5nbGVDaGlsZFdpZGdldEgAUgtzaW5nbGVDaGlsZBI3Cgtt'
     'dWx0aV9jaGlsZBgDIAEoCzIULnVpLk11bHRpQ2hpbGRXaWRnZXRIAFIKbXVsdGlDaGlsZBIOCg'
     'JpZBgKIAEoCVICaWQSKAoHcGFkZGluZxgLIAEoCzIOLnVpLkVkZ2VJbnNldHNSB3BhZGRpbmcS'
-    'JgoGbWFyZ2luGAwgASgLMg4udWkuRWRnZUluc2V0c1IGbWFyZ2luQggKBndpZGdldA==');
+    'JgoGbWFyZ2luGAwgASgLMg4udWkuRWRnZUluc2V0c1IGbWFyZ2luEiEKBnZhbHVlcxgNIAMoCz'
+    'IJLnVpLlZhbHVlUgZ2YWx1ZXNCCAoGd2lkZ2V0');
 
 @$core.Deprecated('Use leafWidgetDescriptor instead')
 const LeafWidget$json = {
@@ -261,7 +249,16 @@ const SingleChildWidget$json = {
       '9': 0,
       '10': 'padding'
     },
-    {'1': 'child', '3': 4, '4': 1, '5': 11, '6': '.ui.Widget', '10': 'child'},
+    {
+      '1': 'stateful_container',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.ui.StatefulContainer',
+      '9': 0,
+      '10': 'statefulContainer'
+    },
+    {'1': 'child', '3': 5, '4': 1, '5': 11, '6': '.ui.Widget', '10': 'child'},
   ],
   '8': [
     {'1': 'single_child'},
@@ -272,8 +269,9 @@ const SingleChildWidget$json = {
 final $typed_data.Uint8List singleChildWidgetDescriptor = $convert.base64Decode(
     'ChFTaW5nbGVDaGlsZFdpZGdldBItCgljb250YWluZXIYASABKAsyDS51aS5Db250YWluZXJIAF'
     'IJY29udGFpbmVyEiQKBmNlbnRlchgCIAEoCzIKLnVpLkNlbnRlckgAUgZjZW50ZXISJwoHcGFk'
-    'ZGluZxgDIAEoCzILLnVpLlBhZGRpbmdIAFIHcGFkZGluZxIgCgVjaGlsZBgEIAEoCzIKLnVpLl'
-    'dpZGdldFIFY2hpbGRCDgoMc2luZ2xlX2NoaWxk');
+    'ZGluZxgDIAEoCzILLnVpLlBhZGRpbmdIAFIHcGFkZGluZxJGChJzdGF0ZWZ1bF9jb250YWluZX'
+    'IYBCABKAsyFS51aS5TdGF0ZWZ1bENvbnRhaW5lckgAUhFzdGF0ZWZ1bENvbnRhaW5lchIgCgVj'
+    'aGlsZBgFIAEoCzIKLnVpLldpZGdldFIFY2hpbGRCDgoMc2luZ2xlX2NoaWxk');
 
 @$core.Deprecated('Use multiChildWidgetDescriptor instead')
 const MultiChildWidget$json = {
@@ -356,20 +354,20 @@ const Button$json = {
   '2': [
     {'1': 'child', '3': 1, '4': 1, '5': 11, '6': '.ui.Widget', '10': 'child'},
     {
-      '1': 'onPressed',
+      '1': 'actions',
       '3': 2,
-      '4': 1,
+      '4': 3,
       '5': 11,
       '6': '.ui.Action',
-      '10': 'onPressed'
+      '10': 'actions'
     },
   ],
 };
 
 /// Descriptor for `Button`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List buttonDescriptor = $convert.base64Decode(
-    'CgZCdXR0b24SIAoFY2hpbGQYASABKAsyCi51aS5XaWRnZXRSBWNoaWxkEigKCW9uUHJlc3NlZB'
-    'gCIAEoCzIKLnVpLkFjdGlvblIJb25QcmVzc2Vk');
+    'CgZCdXR0b24SIAoFY2hpbGQYASABKAsyCi51aS5XaWRnZXRSBWNoaWxkEiQKB2FjdGlvbnMYAi'
+    'ADKAsyCi51aS5BY3Rpb25SB2FjdGlvbnM=');
 
 @$core.Deprecated('Use iconDescriptor instead')
 const Icon$json = {
@@ -430,6 +428,18 @@ const Padding$json = {
 /// Descriptor for `Padding`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List paddingDescriptor = $convert.base64Decode(
     'CgdQYWRkaW5nEiYKBmluc2V0cxgBIAEoCzIOLnVpLkVkZ2VJbnNldHNSBmluc2V0cw==');
+
+@$core.Deprecated('Use statefulContainerDescriptor instead')
+const StatefulContainer$json = {
+  '1': 'StatefulContainer',
+  '2': [
+    {'1': 'values', '3': 1, '4': 3, '5': 11, '6': '.ui.Value', '10': 'values'},
+  ],
+};
+
+/// Descriptor for `StatefulContainer`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List statefulContainerDescriptor = $convert.base64Decode(
+    'ChFTdGF0ZWZ1bENvbnRhaW5lchIhCgZ2YWx1ZXMYASADKAsyCS51aS5WYWx1ZVIGdmFsdWVz');
 
 @$core.Deprecated('Use columnDescriptor instead')
 const Column$json = {

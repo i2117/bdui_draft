@@ -1,7 +1,7 @@
 import 'package:shared/shared.dart';
 
 /// Хэндлер для процесса заказа еды
-Future<SWidget> foodOrderHandler(Action action) async {
+Future<SWidget> foodOrderHandler(RemoteAction action) async {
   // Имитация задержки сервера
   await Future.delayed(Duration(seconds: 1));
 
@@ -40,12 +40,12 @@ SWidget _buildInitialScreen() {
       ),
       SButton(
         child: SText('Выбрать ресторан', color: '#110000'),
-        onPressed: SAction('select_restaurant'),
+        actions: [SActionRemote('select_restaurant')],
         backgroundColor: '#4CAF50',
       ),
       SButton(
         child: SText('Статус заказа', color: '#110000'),
-        onPressed: SAction('order_status'),
+        actions: [SActionRemote('order_status')],
         backgroundColor: '#2196F3',
       ),
       SImage(
@@ -74,7 +74,7 @@ SWidget _buildRestaurantSelection() {
       ),
       SButton(
         child: SText('← Назад', color: '#110000'),
-        onPressed: SAction('initial'),
+        actions: [SActionRemote('initial')],
         backgroundColor: '#9E9E9E',
       ),
     ],
@@ -90,7 +90,7 @@ SWidget _buildRestaurantCard(String id, String name, String description) {
         SText(description, fontSize: 14, color: '#666666'),
         SButton(
           child: SText('Выбрать', color: '#110000'),
-          onPressed: SAction('select_food', payload: id),
+          actions: [SActionRemote('select_food', payload: id)],
           backgroundColor: '#FF5722',
         ),
       ],
@@ -119,12 +119,12 @@ SWidget _buildFoodSelection(String restaurantId) {
         children: [
           SButton(
             child: SText('← Назад', color: '#110000'),
-            onPressed: SAction('select_restaurant'),
+            actions: [SActionRemote('select_restaurant')],
             backgroundColor: '#9E9E9E',
           ),
           SButton(
             child: SText('Корзина', color: '#110000'),
-            onPressed: SAction('add_to_cart'),
+            actions: [SActionRemote('add_to_cart')],
             backgroundColor: '#FF9800',
           ),
         ],
@@ -154,7 +154,8 @@ List<SWidget> _getMenuItems(String restaurantId) {
     ],
   };
 
-  return items[restaurantId]?.map((item) => _buildFoodItem(item)).toList() ?? [];
+  return items[restaurantId]?.map((item) => _buildFoodItem(item)).toList() ??
+      [];
 }
 
 /// Карточка блюда
@@ -171,7 +172,9 @@ SWidget _buildFoodItem(Map<String, String> item) {
         ),
         SButton(
           child: SText('+ Добавить', color: '#110000'),
-          onPressed: SAction('add_to_cart', payload: item['id'] as String),
+          actions: [
+            SActionRemote('add_to_cart', payload: item['id'] as String)
+          ],
           backgroundColor: '#4CAF50',
         ),
       ],
@@ -207,12 +210,12 @@ SWidget _buildCartScreen(String foodId) {
         children: [
           SButton(
             child: SText('← Меню', color: '#110000'),
-            onPressed: SAction('select_food', payload: ''),
+            actions: [SActionRemote('select_food', payload: '')],
             backgroundColor: '#9E9E9E',
           ),
           SButton(
             child: SText('✅ Заказать', color: '#110000'),
-            onPressed: SAction('confirm_order'),
+            actions: [SActionRemote('confirm_order')],
             backgroundColor: '#4CAF50',
           ),
         ],
@@ -228,15 +231,17 @@ SWidget _buildOrderConfirmation() {
     children: [
       SIcon('✅', size: 64, color: '#4CAF50'),
       SText('Заказ оформлен!', fontSize: 24),
-      SText('Ожидайте доставку в течение 45 минут', fontSize: 16, color: '#666666'),
+      SText('Ожидайте доставку в течение 45 минут',
+          fontSize: 16, color: '#666666'),
       SContainer(
-        child: SText('Номер заказа: #${DateTime.now().millisecondsSinceEpoch}', fontSize: 14),
+        child: SText('Номер заказа: #${DateTime.now().millisecondsSinceEpoch}',
+            fontSize: 14),
         padding: SEdgeInsets.all(12),
         color: '#E8F5E8',
       ),
       SButton(
         child: SText('Отслеживать заказ', color: '#110000'),
-        onPressed: SAction('order_status'),
+        actions: [SActionRemote('order_status')],
         backgroundColor: '#2196F3',
       ),
     ],
@@ -282,7 +287,7 @@ SWidget _buildOrderStatus() {
       ),
       SButton(
         child: SText('Сделать новый заказ', color: '#110000'),
-        onPressed: SAction('initial'),
+        actions: [SActionRemote('initial')],
         backgroundColor: '#FF5722',
       ),
     ],
@@ -292,9 +297,15 @@ SWidget _buildOrderStatus() {
 /// Вспомогательные методы
 String _getRestaurantName(String id) {
   switch (id) {
-    case '1': return 'Пицца Мания';
-    case '2': return 'Суши Бар';
-    case '3': return 'Бургер Кинг';
-    default: return 'Ресторан';
+    case '1':
+      return 'Пицца Мания';
+    case '2':
+      return 'Суши Бар';
+    case '3':
+      return 'Бургер Кинг';
+    default:
+      return 'Ресторан';
   }
 }
+
+

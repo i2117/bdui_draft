@@ -1,5 +1,5 @@
 import 'package:client/bdui_screen/bloc/bdui_bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Action;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart' as shared;
 
@@ -10,7 +10,13 @@ Widget fromProto(BuildContext context, shared.Widget proto) {
 
     if (leaf.hasText()) {
       final text = leaf.text;
-      return Text(text.data, style: TextStyle(fontSize: text.fontSize, color: _parseColor(text.color)));
+      return Text(
+        text.data,
+        style: TextStyle(
+          fontSize: text.fontSize,
+          color: _parseColor(text.color),
+        ),
+      );
     }
 
     if (leaf.hasImage()) {
@@ -25,12 +31,22 @@ Widget fromProto(BuildContext context, shared.Widget proto) {
 
     if (leaf.hasButton()) {
       final button = leaf.button;
+      final actions = button.actions;
+      // final actions =
+      //     button.actions
+      //         .where((action) => action.hasRemote())
+      //         .map(
+      //           (action) => Action(
+      //             actionId: action.remote.actionId,
+      //             payload: action.remote.payload,
+      //           ),
+      //         )
+      //         .toList();
       return ElevatedButton(
         onPressed:
-            () => _handleButtonAction(
-              Action(actionId: button.onPressed.actionId, payload: button.onPressed.payload),
-              context,
-            ),
+            actions.isEmpty
+                ? null
+                : () => _handleActions(actions, context),
         // style: ElevatedButton.styleFrom(
         //   backgroundColor: _parseColor(button.backgroundColor),
         // ),
@@ -57,7 +73,10 @@ Widget fromProto(BuildContext context, shared.Widget proto) {
       return Container(
         width: container.width > 0 ? container.width : null,
         height: container.height > 0 ? container.height : null,
-        decoration: BoxDecoration(border: container.hasBorder() ? _parseBorder(container.border) : null, color: _parseColor(container.color)),
+        decoration: BoxDecoration(
+          border: container.hasBorder() ? _parseBorder(container.border) : null,
+          color: _parseColor(container.color),
+        ),
         child: childWidget,
       );
     }
@@ -68,13 +87,17 @@ Widget fromProto(BuildContext context, shared.Widget proto) {
 
     if (singleChild.hasPadding()) {
       final padding = singleChild.padding;
-      return Padding(padding: _parseEdgeInsets(padding.insets), child: childWidget);
+      return Padding(
+        padding: _parseEdgeInsets(padding.insets),
+        child: childWidget,
+      );
     }
   }
 
   if (proto.hasMultiChild()) {
     final multiChild = proto.multiChild;
-    final children = multiChild.children.map((e) => fromProto(context, e)).toList();
+    final children =
+        multiChild.children.map((e) => fromProto(context, e)).toList();
 
     if (multiChild.hasColumn()) {
       final column = multiChild.column;
@@ -160,14 +183,22 @@ BoxFit _parseBoxFit(shared.BoxFit fit) {
 
 EdgeInsets _parseEdgeInsets(shared.EdgeInsets? insets) {
   if (insets == null) return EdgeInsets.zero;
-  return EdgeInsets.fromLTRB(insets.left, insets.top, insets.right, insets.bottom);
+  return EdgeInsets.fromLTRB(
+    insets.left,
+    insets.top,
+    insets.right,
+    insets.bottom,
+  );
 }
 
 Border _parseBorder(shared.Border border) {
   return Border.all(
     color: _parseColor(border.color) ?? Colors.black,
     width: border.width,
-    style: border.style == shared.BorderStyle.BORDER_STYLE_SOLID ? BorderStyle.solid : BorderStyle.none,
+    style:
+        border.style == shared.BorderStyle.BORDER_STYLE_SOLID
+            ? BorderStyle.solid
+            : BorderStyle.none,
   );
 }
 
@@ -190,7 +221,9 @@ MainAxisAlignment _parseMainAxisAlignment(shared.MainAxisAlignment alignment) {
   }
 }
 
-CrossAxisAlignment _parseCrossAxisAlignment(shared.CrossAxisAlignment alignment) {
+CrossAxisAlignment _parseCrossAxisAlignment(
+  shared.CrossAxisAlignment alignment,
+) {
   switch (alignment) {
     case shared.CrossAxisAlignment.CROSS_AXIS_ALIGNMENT_START:
       return CrossAxisAlignment.start;
@@ -207,28 +240,9 @@ CrossAxisAlignment _parseCrossAxisAlignment(shared.CrossAxisAlignment alignment)
   }
 }
 
-void _handleButtonAction(Action action, BuildContext context) {
-  context.read<BduiCubit>().handleAction(action);
+void _handleActions(List<shared.Action> actions, BuildContext context) {
+  final sActions = actions.map((e) => shared.SAction.fromProto(e)).toList();
 
-  // Обработка действий кнопок
-  print('Button pressed with action: ${action.actionId}, ${action.payload}');
-  return;
-  // Здесь можно добавить навигацию, вызов методов и т.д.
-  // switch (action) {
-  //   case '/profile':
-  //   // Navigator.push(context, MaterialPageRoute(builder: (_) => ProfilePage()));
-  //     break;
-  //   case '/settings':
-  //   // Navigator.push(context, MaterialPageRoute(builder: (_) => SettingsPage()));
-  //     break;
-  //   default:
-  //     print('Unknown action: $action');
-  // }
-}
 
-class Action {
-  final String actionId;
-  final String? payload;
-
-  const Action({required this.actionId, required this.payload});
+  context.read<BduiCubit>().handleActions(sActions);
 }
