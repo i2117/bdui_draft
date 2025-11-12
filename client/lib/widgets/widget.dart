@@ -4,14 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart' as shared;
 
 /// Логика преобразования protobuff в виджеты Флаттер
-Widget fromProto(BuildContext context, shared.Widget proto) {
+Widget fromProto(BuildContext context, shared.Widget proto, Map<String, dynamic> vars) {
+  interpolateString(string) => _interpolateString(string, vars);
+
   if (proto.hasLeaf()) {
     final leaf = proto.leaf;
 
     if (leaf.hasText()) {
       final text = leaf.text;
       return Text(
-        text.data,
+        interpolateString(text.data),
         style: TextStyle(
           fontSize: text.fontSize,
           color: _parseColor(text.color),
@@ -50,7 +52,7 @@ Widget fromProto(BuildContext context, shared.Widget proto) {
         // style: ElevatedButton.styleFrom(
         //   backgroundColor: _parseColor(button.backgroundColor),
         // ),
-        child: fromProto(context, button.child),
+        child: fromProto(context, button.child, vars),
       );
     }
 
@@ -66,7 +68,7 @@ Widget fromProto(BuildContext context, shared.Widget proto) {
 
   if (proto.hasSingleChild()) {
     final singleChild = proto.singleChild;
-    final childWidget = fromProto(context, singleChild.child);
+    final childWidget = fromProto(context, singleChild.child, vars);
 
     if (singleChild.hasContainer()) {
       final container = singleChild.container;
@@ -97,7 +99,7 @@ Widget fromProto(BuildContext context, shared.Widget proto) {
   if (proto.hasMultiChild()) {
     final multiChild = proto.multiChild;
     final children =
-        multiChild.children.map((e) => fromProto(context, e)).toList();
+        multiChild.children.map((e) => fromProto(context, e, vars)).toList();
 
     if (multiChild.hasColumn()) {
       final column = multiChild.column;
@@ -245,4 +247,25 @@ void _handleActions(List<shared.Action> actions, BuildContext context) {
 
 
   context.read<BduiCubit>().handleActions(sActions);
+}
+
+String _interpolateString(String string, Map<String, dynamic> vars) {
+  String result = string;
+
+  for (var entry in vars.entries) {
+    String key = entry.key;
+    String value = entry.value.toString();
+    result = result.replaceAll('{$key}', value);
+  }
+
+  return result;
+
+  // TODO: сделать через регулярку (сейчас не работает)
+  // return string.replaceAllMapped(
+  //   RegExp(r'\{(\w+)\}'),
+  //       (Match match) {
+  //     String key = match.group(1)!;
+  //     return vars.containsKey(key) ? vars[key].toString() : match.group(0)!;
+  //   },
+  // );
 }

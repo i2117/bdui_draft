@@ -20,7 +20,7 @@ class BduiScreen extends StatelessWidget {
             body:
                 widget == null || state.isLoading
                     ? Center(child: CircularProgressIndicator())
-                    : fromProto(context, widget),
+                    : fromProto(context, widget, state.vars),
           );
         },
       ),

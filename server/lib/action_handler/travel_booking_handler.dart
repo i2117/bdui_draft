@@ -180,7 +180,7 @@ SWidget _buildDateSection() {
   return SContainer(
     child: SColumn(
       children: [
-        SText('Шаг 2. Выберите даты', fontSize: 18),
+        SText('Шаг 2. Выберите даты {${_selectedDateVar.id}}', fontSize: 18),
         ..._dateValues.map(_buildDateCard),
       ],
       crossAxisAlignment: CrossAxisAlignment.CROSS_AXIS_ALIGNMENT_START,
